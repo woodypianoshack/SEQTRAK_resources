@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEQTRAK Sound List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eaec;--panel:#f6f7f8;--ink:#1c2228;--mute:#5d6873;--line:#d3d8dd;--hi:#fff3b0;
+--drum:#d9531e;--synth:#2766c9;--dx:#7445bd;--sampler:#178a5f;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16191d;--panel:#1f2328;--ink:#e6e9ec;--mute:#98a3ae;--line:#323840;--hi:#5a4b00;
+--drum:#f0743f;--synth:#5b93f0;--dx:#a37cf0;--sampler:#3cc08e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16191d;--panel:#1f2328;--ink:#e6e9ec;--mute:#98a3ae;--line:#323840;--hi:#5a4b00;--drum:#f0743f;--synth:#5b93f0;--dx:#a37cf0;--sampler:#3cc08e;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 7rem)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.9rem clamp(1rem,3vw,2.5rem) .7rem}
+.top-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;justify-content:space-between}
+h1{margin:0;font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.5vw,2.2rem);letter-spacing:-.01em;line-height:1}
+h1 small{font-stretch:100%;font-weight:400;font-size:.9rem;color:var(--mute);margin-left:.6rem;letter-spacing:0}
+.engnav{display:flex;gap:.35rem;margin-top:.65rem;flex-wrap:wrap}
+.engnav a{text-decoration:none;color:#fff;font-weight:700;font-stretch:110%;padding:.3rem .8rem;border-radius:999px;background:var(--c)}
+input{font:inherit;width:min(22rem,100%);padding:.45rem .75rem;border:1px solid var(--line);border-radius:.4rem;background:var(--panel);color:var(--ink)}
+input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{padding:0 clamp(1rem,3vw,2.5rem) 3rem}
+.eng-drum{--c:var(--drum)}.eng-synth{--c:var(--synth)}.eng-dx{--c:var(--dx)}.eng-sampler{--c:var(--sampler)}
+.engine{margin-top:2.2rem}
+.eng-head{border-left:.5rem solid var(--c);padding:.2rem 0 .2rem 1rem;margin-bottom:1.2rem}
+h2{margin:0;font-stretch:125%;font-weight:800;font-size:clamp(2rem,6vw,3.4rem);line-height:1;color:var(--c)}
+.eng-head p{margin:.3rem 0 .6rem;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.chips a{font-size:.82rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:.12rem .55rem;border-radius:.3rem}
+.chips a:hover{border-color:var(--c)}
+.grid{columns:19rem;column-gap:1.5rem}
+.cat{break-inside:avoid;margin:0 0 1.5rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:.35rem;overflow:hidden}
+h3{margin:0;padding:.55rem .8rem;font-stretch:112%;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;gap:1rem}
+h3 span{color:var(--mute);font-weight:400;font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+h3 em{font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:.78rem;padding:.25rem .8rem;border-bottom:1px solid var(--line)}
+td{padding:.2rem .8rem;border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+td:first-child,th:first-child{width:4.2rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);padding-right:.4rem}
+tr.hit td{background:var(--hi)}
+.hidden{display:none}
+.empty{margin:3rem 0;color:var(--mute)}
+footer{color:var(--mute);font-size:.82rem;margin-top:2rem}
+footer p{margin:.3rem 0}
+@media print{.top{position:static}.cat{border-color:#999}}
+</style></head><body>
+<div class="top"><div class="top-row"><h1>SEQTRAK sounds<small>OS V2.00 · 2,424 presets</small></h1>
+<input id="q" type="search" placeholder="Filter by name or number…" aria-label="Filter sounds"></div>
+<nav class="engnav"><a href="#drum" class="eng-drum">Drum</a><a href="#synth" class="eng-synth">Synth</a><a href="#dx" class="eng-dx">DX</a><a href="#sampler" class="eng-sampler">Sampler</a></nav></div>
+<main>__SOUNDS__<p class="empty hidden" id="empty">No sounds match that filter.</p>
+<footer><p><b>Key N</b> next to a category is its category jump: select the track, then hold Sound Design knob 1 (SOUND, page 1) and press Drum key N to land on the first sound in that category. Drum key 16 jumps to your FAVORITE sounds.</p><p>Source: Yamaha SEQTRAK Data List for OS V2.00 (Sound List, pp. 3–33) and User Guide (category jump, p. 37). Drum, Synth and DX share one number range; Sampler numbers start again at 1.</p></footer></main>
+<script>
+const q=document.getElementById('q'),cats=[...document.querySelectorAll('.cat')],secs=[...document.querySelectorAll('.engine')],empty=document.getElementById('empty');
+q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let any=false;
+cats.forEach(c=>{let n=0;c.querySelectorAll('tbody tr').forEach(r=>{const m=!t||r.textContent.toLowerCase().includes(t)||r.cells[0].textContent===t;r.classList.toggle('hidden',!m);r.classList.toggle('hit',!!t&&m);if(m)n++});c.classList.toggle('hidden',n===0);if(n)any=true});
+secs.forEach(s=>s.classList.toggle('hidden',!s.querySelector('.cat:not(.hidden)')));empty.classList.toggle('hidden',any)});
+</script></body></html>

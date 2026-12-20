@@ -1,0 +1,4 @@
+pymupdf4llm
+openpyxl
+markdownify
+beautifulsoup4
